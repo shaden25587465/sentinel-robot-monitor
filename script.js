@@ -1,0 +1,8 @@
+const $=id=>document.getElementById(id);
+function message(t,who){let d=document.createElement("div");d.className="bubble "+who;d.textContent=t;$("chat").append(d);$("chat").scrollTop=$("chat").scrollHeight}
+async function ask(q){if(!q.trim())return;message(q,"user");$("message").value="";let r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:q})});let j=await r.json();message(j.reply,"bot")}
+$("form").addEventListener("submit",e=>{e.preventDefault();ask($("message").value)});
+async function refresh(){let r=await fetch("/api/status"),x=await r.json();$("issues").textContent=x.safety.issues+" issues";$("safety-note").textContent=x.safety.issues?x.safety.workers_without_helmets+" missing helmets · "+x.safety.workers_without_vests+" missing vests":"No PPE violations reported";$("gas").textContent=x.gas.connected?x.gas.value:"—";$("gas-note").textContent=x.gas.connected?x.gas.name+" · "+x.gas.state:"Sensor disconnected";$("battery").textContent=x.hardware.battery;$("temp").textContent=x.hardware.temperature;$("vision").textContent=x.safety.issues?"WARNING":"NORMAL";$("sensor").textContent=x.gas.state.toUpperCase();$("updated").textContent=new Date(x.updated).toLocaleTimeString()}
+[["bs","bl","%"],["gs","gl"," ppm"],["hs","hl",""],["vs","vl",""]].forEach(([a,b,s])=>$(a).addEventListener("input",e=>$(b).textContent=e.target.value+s));
+$("apply").addEventListener("click",async()=>{let p={battery:$("bs").value,gas:$("gs").value,helmets:$("hs").value,vests:$("vs").value};await fetch("/api/demo",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(p)});await refresh();message("Simulation readings updated. Ask me about the new robot status.","bot")});
+refresh();
