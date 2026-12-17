@@ -1,21 +1,20 @@
-SENTINEL ROBOT MONITORING WEBSITE
+SENTINEL ROBOT MONITOR — VOICE INPUT VERSION
 
 Run locally:
 1. Install Python 3.10+
-2. Open a terminal in this folder.
-3. Create and activate a virtual environment:
-   Windows: py -m venv .venv
-            .venv\\Scripts\\activate
-   macOS/Linux: python3 -m venv .venv
-                source .venv/bin/activate
-4. Install dependencies: pip install -r requirements.txt
-5. Start: python app.py
-6. Open http://127.0.0.1:5000
+2. pip install -r requirements.txt
+3. python app.py
+4. Open http://127.0.0.1:5000
 
-The website includes a dashboard, chatbot, and controls for changing dummy
-battery, gas, helmet, and vest readings. No API key is needed. This initial
-chatbot uses rule-based responses, not an LLM yet. Replace the dummy values
-and backend functions with live model/sensor/robot data when available.
+Voice input:
+- Open the site in the latest Google Chrome or Microsoft Edge.
+- Click the microphone button and allow microphone access.
+- Speak; the recognized words appear in the message box. Review and press send.
+- The default recognition language is English (en-US). To use Egyptian Arabic, change recognition.lang in static/script.js to ar-EG.
+- Browser speech recognition requires browser support and generally a secure HTTPS page (localhost is also treated as secure).
 
-Safety note: gas threshold is for demonstration only, not a real safety limit.
-Do not rely on an LLM for alarms, emergency stops, or safety interlocks.
+Deploy on Render:
+- Build command: pip install -r requirements.txt
+- Start command: gunicorn app:app
+
+This project currently uses simulated robot readings and a rule-based chatbot. The gas threshold is for demonstration only, not a real safety limit. Do not use this demo as a real-world safety system.
